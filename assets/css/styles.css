@@ -992,3 +992,6 @@ footer a:focus-visible { outline-color: var(--cream); }
     html { scroll-behavior: auto; }
     .cta-button, .text-link, .social-links a { transition: none; }
 }
+
+/* Preserve the original Etsy footer icon treatment. */
+.social-links a.social-etsy { font-family: "Times New Roman", Times, serif; font-size: 1.2em; }

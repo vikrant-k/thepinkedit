@@ -16,7 +16,6 @@
         #home .hero-logo img { display: block; width: 100%; height: auto; }
         /* Footer icon refinements */
         .social-links .social-instagram-icon { width: 18px; height: 18px; }
-        .social-links a.social-etsy { font-family: "Times New Roman", Times, serif; font-size: 1.2em; }
         .social-links a.social-facebook, .social-links a.social-email { font-size: 1.2em; }
         /* Sitewide dusty pink override */
         :root { --dusty-pink: #B98787; }
@@ -58,22 +57,25 @@
 </head>
 <body>
     <!-- Navigation -->
-    <nav>
+    <header class="site-header">
+        <div class="shipping-announcement" aria-label="Shipping offer">FREE SHIPPING ON ORDERS OVER $99</div>
+    <nav aria-label="Main navigation">
         <div class="logo">
-            <a href="javascript:void(0)" onclick="showPage('home')" class="logo-link" aria-label="The Pink Edit - Home">
+            <a href="./" class="logo-link" aria-label="The Pink Edit - Home">
                 <img src="assets/images/brand/lotus.png" alt="" class="logo-img" width="40" height="40">
                 <span class="logo-text">The Pink Edit</span>
             </a>
         </div>
         <ul>
-            <li><a href="javascript:void(0)" onclick="showPage('home')" class="nav-link active" data-page="home">Home</a></li>
-            <li><a href="javascript:void(0)" onclick="showPage('catalogue')" class="nav-link" data-page="catalogue">Collection</a></li>
+            <li><a href="./" class="nav-link active" aria-current="page">Home</a></li>
+            <li><a href="shop.html" data-shop-link class="nav-link">Shop</a></li>
         </ul>
     </nav>
+    </header>
 
     <!-- PAGE 1: LANDING -->
-    <div class="page active" id="home">
-        <!-- Homepage image carousel: Hero 1 → Hero 2 → Hero 3 → Hero 4, 2 seconds each -->
+    <main class="page active" id="home">
+        <!-- Homepage image carousel: Hero 1 → Hero 2 → Hero 3 → Hero 4, 3 seconds each -->
         <section class="hero-carousel" aria-label="The Pink Edit textile collection slideshow">
             <img class="hero-carousel__slide is-active" src="assets/images/hero/hero-1.webp" alt="Artisan hand block printing floral cotton textiles in a sunlit Jaipur-inspired setting" width="2048" height="728" fetchpriority="high">
             <img class="hero-carousel__slide" src="assets/images/hero/hero-2.webp" alt="Folded floral waffle cotton towels with printed borders" width="2048" height="728" loading="eager">
@@ -82,7 +84,7 @@
         </section>
 
         <!-- Hero -->
-        <section class="hero" style="background: url('The_Pink_Edit_Hero_Background.svg') center/cover no-repeat; background-size: cover; min-height: 600px; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative;">
+        <section class="hero" style=" min-height: 600px; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative;">
             <picture class="hero-logo">
                 <source srcset="assets/images/brand/logo-arch.webp" type="image/webp">
                 <img src="assets/images/brand/logo-arch.png" alt="The Pink Edit logo" width="300" height="300" style="width: 300px; max-width: 90vw; height: auto;">
@@ -90,7 +92,7 @@
             <h1 class="visually-hidden">The Pink Edit</h1>
             <div class="tagline">For slower mornings and softer moments.</div>
             <p>Soft cotton, beautiful prints, and thoughtfully curated textiles for the everyday comforts of home.</p>
-            <button class="cta-button" onclick="showPage('catalogue')">Explore Our Collection</button>
+            <a class="cta-button" href="shop.html" data-shop-link>Explore Our Collection</a>
         </section>
 
         <div class="divider"></div>
@@ -104,14 +106,14 @@
         </section>
 
         <!-- Craft -->
-        <section class="story-section craft-section">
+        <section class="story-section craft-section" id="craft">
             <h2>A Craft Carried Through Generations</h2>
             <p class="section-subtitle">Nearly five centuries of artistry, one print at a time.</p>
-            <p>In Jaipur(The Pink City) and the neighbouring towns of Sanganer and Bagru, the art of hand block printing has flourished for centuries, with skills and knowledge passed down through generations of artisans.</p>
+            <p>In Jaipur and the neighbouring towns of Sanganer and Bagru, the art of hand block printing has flourished for centuries, with skills and knowledge passed down through generations of artisans.</p>
             <p>Traditionally, the process begins with skilled woodcarvers shaping intricate floral motifs, delicate borders, and repeating patterns into blocks of seasoned wood. Each block is dipped in colour and pressed onto fabric by hand, gradually bringing a design to life, one impression at a time.</p>
             <p>Over the years, Jaipur's textile industry has evolved, embracing techniques such as hand screen printing alongside traditional block printing. Both continue to play an important role in the region's rich textile heritage.</p>
             <p>At The Pink Edit, we celebrate these traditions through a carefully curated collection that brings together beautiful prints, soft cotton fabrics, and designs that feel at home in contemporary spaces.</p>
-            <p class="text-link-wrap" hidden><a href="#" class="text-link">Discover the Art Behind Our Prints →</a></p>
+            <p class="text-link-wrap" hidden><a href="#craft" class="text-link">Discover the Art Behind Our Prints →</a></p>
             <img class="craft-section__image" src="assets/images/craft/traditional-block-printing.webp" alt="Three scenes of Jaipur hand block printing: a wooden block dipped in pigment, fabric being printed by hand, and finished cotton textiles drying outdoors" width="2048" height="682" loading="lazy" decoding="async">
         </section>
 
@@ -120,7 +122,8 @@
             <h2>Explore Our Collection</h2>
             <p class="section-subtitle">Beautiful prints for the spaces you call home.</p>
             <p>From soft bedding and lightweight cotton quilts to bath linens and everyday essentials, discover pieces chosen to bring a little comfort, colour, and quiet elegance to your home.</p>
-            <p class="text-link-wrap"><a href="javascript:void(0)" onclick="showPage('catalogue')" class="text-link">Shop the Collection →</a></p>
+            <p class="text-link-wrap"><a href="shop.html" data-shop-link class="text-link">Shop the Collection →</a></p>
+            <p class="shipping-promo">Free shipping on orders over $99 CAD</p>
         </section>
 
         <!-- Values Section -->
@@ -159,8 +162,10 @@
             <h2>A Little More Comfort, Every Day</h2>
             <p>A freshly made bed. A quiet afternoon. A table set for good food and longer conversations.</p>
             <p>Sometimes, it's the simplest moments that make a home feel special.</p>
-            <p class="text-link-wrap"><a href="javascript:void(0)" onclick="showPage('catalogue')" class="text-link">Find Something You Love →</a></p>
+            <p class="text-link-wrap"><a href="shop.html" data-shop-link class="text-link">Find Something You Love →</a></p>
         </section>
+
+    </main>
 
         <!-- Footer -->
         <footer>
@@ -168,419 +173,23 @@
                 <div class="footer-tagline">Block-printed. Honestly sourced. Made for real living.</div>
                 <p>© 2026 The Pink Edit | Importing premium textiles from Jaipur to Canada</p>
                 <div class="social-links">
-                    <a class="social-facebook" href="https://www.facebook.com/profile.php?id=61595724030541" title="Facebook" target="_blank" rel="noopener noreferrer">f</a>
-                    <a href="https://www.instagram.com/thepinkeditca?utm_source=ig_web_button_share_sheet&amp;stkn=ZDNlZDc0MzIxNw==" title="Instagram" target="_blank" rel="noopener"><svg class="social-instagram-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"></circle></svg></a>
-                    <a class="social-email" href="mailto:thepinkeditca@gmail.com" title="Email">✉</a>
-                    <a href="https://www.etsy.com/ca/shop/ThePinkEditCanada" title="Shop The Pink Edit on Etsy" target="_blank" rel="noopener noreferrer" class="social-etsy" aria-label="Etsy shop">E</a>
+                    <a class="social-facebook" href="https://www.facebook.com/profile.php?id=61595724030541" title="Facebook" aria-label="Facebook" target="_blank" rel="noopener noreferrer">f</a>
+                    <a href="https://www.instagram.com/thepinkeditca?utm_source=ig_web_button_share_sheet&amp;stkn=ZDNlZDc0MzIxNw==" title="Instagram" aria-label="Instagram" target="_blank" rel="noopener"><svg class="social-instagram-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"></circle></svg></a>
+                    <a class="social-email" href="mailto:thepinkeditca@gmail.com" title="Email" aria-label="Email">✉</a>
                 </div>
-                <p style="margin-top: 20px; font-size: 12px;">Available on Etsy now</p>
+                <ul class="footer-links">
+                    <li><a href="shop.html" data-shop-link>Shop</a></li>
+                    <li><a href="our-story.html">Why The Pink Edit?</a></li>
+                    <li><a href="mailto:thepinkeditca@gmail.com?subject=Shipping%20Policy">Shipping Policy</a></li>
+                    <li><a href="mailto:thepinkeditca@gmail.com?subject=Return%20Policy">Return Policy</a></li>
+                    <li><a href="mailto:thepinkeditca@gmail.com?subject=Privacy%20Policy">Privacy Policy</a></li>
+                    <li><a href="mailto:thepinkeditca@gmail.com?subject=Terms%20%26%20Conditions">Terms &amp; Conditions</a></li>
+                </ul>
+                <p class="policy-note">For policy details, please contact us by email.</p>
             </div>
         </footer>
-    </div>
-
-    <!-- PAGE 2: PRODUCT CATALOGUE -->
-    <div class="page" id="catalogue">
-        <!-- Catalogue Header -->
-        <section class="catalogue-header" style="margin-top: 60px;">
-            <h1>The Collection</h1>
-            <p class="catalogue-tagline"><strong>Soft textures. Beautiful prints. Everyday elegance.</strong></p>
-            <p>Explore our collection of 100% cotton home textiles, thoughtfully chosen for their softness, quality, and timeless appeal.</p>
-            <p>From airy mulmul cotton quilts and beautifully printed bedsheets to bath linens and everyday essentials, each piece brings a little warmth, colour, and effortless elegance to your home.</p>
-        </section>
-
-        <!-- Products Grid -->
-        <section class="products-grid" id="products">
-            <!-- Product 1: Large Dohars - Lightweight Cotton Quilts -->
-            <div class="product-card">
-                <div class="product-image has-photo">
-                    <picture>
-                        <source srcset="assets/images/products/dohar.webp" type="image/webp">
-                        <img src="assets/images/products/dohar.jpg" alt="Reversible printed mulmul dohar with pink lotus florals and teal border" loading="lazy" width="1000" height="1053">
-                    </picture>
-                </div>
-                <div class="product-content">
-                    <h3>Large Dohars - Lightweight Cotton Quilts</h3>
-                    <p>Wonderfully soft, airy, and comforting without the weight of a traditional duvet. Our dohars are lightweight cotton quilts made with soft mulmul fabric, perfect for summer nights, air-conditioned rooms, or a gentle extra layer through the seasons.</p>
-                    <p>Available in beautiful prints that bring colour and understated elegance to your space.</p>
-                    <div class="product-specs">
-                        <p><strong>Material:</strong> 100% mulmul cotton</p>
-                        <p><strong>Size:</strong> 90" × 90" (229 × 229 cm)</p>
-                        <p><strong>Includes:</strong> 1 large dohar (single quilt)</p>
-                        <p><strong>Printing:</strong> Hand block or hand screen printed, depending on design</p>
-                        <p><strong>Feel:</strong> Soft, lightweight, and breathable</p>
-                    </div>
-                    <p class="product-quote">“Just enough warmth, with all the softness you love.”</p>
-                    <div class="product-footer">
-                        <div class="price">$95 - $140</div>
-                        <div class="product-cta-group">
-                            <a class="product-cta" href="https://www.etsy.com/ca/shop/ThePinkEditCanada" target="_blank" rel="noopener noreferrer">Shop on Etsy</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Product 2: Small Dohars Set of 2 - Lightweight Cotton Quilts -->
-            <div class="product-card">
-                <div class="product-image has-photo">
-                    <picture>
-                        <source srcset="assets/images/products/dohar-set-of-2.webp" type="image/webp">
-                        <img src="assets/images/products/dohar-set-of-2.jpg" alt="Set of two reversible printed cotton dohars with orange florals, green stripes and sage borders" loading="lazy" width="951" height="1000">
-                    </picture>
-                </div>
-                <div class="product-content">
-                    <h3>Small Dohars Set of 2 - Lightweight Cotton Quilts</h3>
-                    <p>Two layers of everyday comfort. A pair of soft, airy mulmul cotton quilts, perfect for summer nights, air-conditioned rooms, or a gentle extra layer through the seasons.</p>
-                    <p>Reversible prints mean two looks in one, bringing colour and understated elegance to your space.</p>
-                    <div class="product-specs">
-                        <p><strong>Material:</strong> 100% mulmul cotton</p>
-                        <p><strong>Size:</strong> 88" × 56" (224 × 142 cm) each</p>
-                        <p><strong>Includes:</strong> Set of 2 dohars</p>
-                        <p><strong>Printing:</strong> Hand block or hand screen printed, depending on design</p>
-                        <p><strong>Feel:</strong> Soft, lightweight, and breathable</p>
-                    </div>
-                    <p class="product-quote">“Everyday layers for a calmer, brighter home.”</p>
-                    <div class="product-footer">
-                        <div class="price">$100 - $140</div>
-                        <div class="product-cta-group">
-                            <a class="product-cta" href="https://www.etsy.com/ca/shop/ThePinkEditCanada" target="_blank" rel="noopener noreferrer">Shop on Etsy</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Product 3: Kids' Dohars - Lightweight Cotton Quilts -->
-            <div class="product-card">
-                <div class="product-image has-photo">
-                    <picture>
-                        <source srcset="assets/images/products/kids-dohar.webp" type="image/webp">
-                        <img src="assets/images/products/kids-dohar.jpg" alt="Kids' printed mulmul dohar with suns, stars, clouds and rockets" loading="lazy" width="949" height="1000">
-                    </picture>
-                </div>
-                <div class="product-content">
-                    <h3>Kids' Dohars - Lightweight Cotton Quilts</h3>
-                    <p>A little softness for the little ones. Made with airy mulmul cotton and finished in playful, charming prints, our kids' dohars are light, breathable, and cozy without being bulky.</p>
-                    <p>Lovely for afternoon naps, bedtime stories, and quiet moments of rest.</p>
-                    <div class="product-specs">
-                        <p><strong>Material:</strong> 100% mulmul cotton</p>
-                        <p><strong>Size:</strong> 60" × 40" (152 × 102 cm)</p>
-                        <p><strong>Includes:</strong> 1 kids' dohar</p>
-                        <p><strong>Feel:</strong> Soft, lightweight, and breathable</p>
-                    </div>
-                    <p class="product-quote">“Little comforts for little dreamers.”</p>
-                    <div class="product-footer">
-                        <div class="price">$50 - $70</div>
-                        <div class="product-cta-group">
-                            <a class="product-cta" href="https://www.etsy.com/ca/shop/ThePinkEditCanada" target="_blank" rel="noopener noreferrer">Shop on Etsy</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Product 4: Fitted Sheets -->
-            <div class="product-card">
-                <div class="product-image has-photo">
-                    <picture>
-                        <source srcset="assets/images/products/fitted-sheet.webp" type="image/webp">
-                        <img src="assets/images/products/fitted-sheet.jpg" alt="Printed cotton fitted sheet with pink lilies and mustard booti in a trellis pattern" loading="lazy" width="949" height="1000">
-                    </picture>
-                </div>
-                <div class="product-content">
-                    <h3>Fitted Sheets</h3>
-                    <p>Soft, breathable cotton with delicate prints and beautifully considered borders. Our fitted sheets bring a quiet touch of colour and elegance to the bedroom, with the comfort of cotton for everyday living.</p>
-                    <div class="product-specs">
-                        <p><strong>Material:</strong> 100% cotton</p>
-                        <p><strong>Size:</strong> 60" × 80" × 12" (152 × 203 × 30 cm)</p>
-                        <p><strong>Includes:</strong> 1 fitted sheet + 2 pillowcases</p>
-                        <p><strong>Printing:</strong> Hand block or hand screen printed, depending on design</p>
-                        <p><strong>Fit:</strong> Elasticated fitted sheet</p>
-                    </div>
-                    <p class="product-quote">“For the simple pleasure of a freshly made bed.”</p>
-                    <div class="product-footer">
-                        <div class="price">$90 - $120</div>
-                        <div class="product-cta-group">
-                            <a class="product-cta" href="https://www.etsy.com/ca/shop/ThePinkEditCanada" target="_blank" rel="noopener noreferrer">Shop on Etsy</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Product 5: Flat Sheets -->
-            <div class="product-card">
-                <div class="product-image has-photo">
-                    <picture>
-                        <source srcset="assets/images/products/flat-sheets.webp" type="image/webp">
-                        <img src="assets/images/products/flat-sheets.jpg" alt="Printed cotton flat sheet with pink florals and a mustard paisley border" loading="lazy" width="949" height="1000">
-                    </picture>
-                </div>
-                <div class="product-content">
-                    <h3>Flat Sheets</h3>
-                    <p>Beautifully printed cotton sheets that are soft, breathable, and easy to live with. From delicate florals to thoughtfully placed borders, our flat sheets bring a relaxed elegance to the bedroom.</p>
-                    <div class="product-specs">
-                        <p><strong>Material:</strong> 100% cotton</p>
-                        <p><strong>Size:</strong> 90" × 102" (229 × 259 cm)</p>
-                        <p><strong>Includes:</strong> 1 flat sheet + 2 pillowcases</p>
-                        <p><strong>Printing:</strong> Hand block or hand screen printed, depending on design</p>
-                    </div>
-                    <p class="product-quote">“Soft layers, slower mornings, and a bed worth lingering in.”</p>
-                    <div class="product-footer">
-                        <div class="price">$85 - $115</div>
-                        <div class="product-cta-group">
-                            <a class="product-cta" href="https://www.etsy.com/ca/shop/ThePinkEditCanada" target="_blank" rel="noopener noreferrer">Shop on Etsy</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Product 6: Bath Towels -->
-            <div class="product-card">
-                <div class="product-image has-photo">
-                    <picture>
-                        <source srcset="assets/images/products/towels.webp" type="image/webp">
-                        <img src="assets/images/products/towels.jpg" alt="Printed waffle cotton bath towel and face towel set" loading="lazy" width="1000" height="1053">
-                    </picture>
-                </div>
-                <div class="product-content">
-                    <h3>Bath Towels</h3>
-                    <p>A little everyday luxury for your bath routine. Our soft, absorbent waffle cotton towels bring together beautiful printed details and the comfort of a lightweight, breathable fabric.</p>
-                    <p>Thoughtfully chosen to add a subtle touch of colour and texture to your bathroom.</p>
-                    <div class="product-specs">
-                        <p><strong>Material:</strong> 100% waffle cotton</p>
-                        <p><strong>Bath Towel Size:</strong> 30" × 60" (76 × 152 cm)</p>
-                        <p><strong>Face Towel Size:</strong> 13" × 13" (41 × 41 cm)</p>
-                        <p><strong>Includes:</strong> 1 bath towel + 2 face towels</p>
-                        <p><strong>Texture:</strong> Soft waffle weave</p>
-                    </div>
-                    <p class="product-quote">“For slower mornings and everyday rituals.”</p>
-                    <div class="product-footer">
-                        <div class="price">$35 - $50</div>
-                        <div class="product-cta-group">
-                            <a class="product-cta" href="https://www.etsy.com/ca/shop/ThePinkEditCanada" target="_blank" rel="noopener noreferrer">Shop on Etsy</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Product 7: Hand Towels -->
-            <div class="product-card">
-                <div class="product-image has-photo">
-                    <picture>
-                        <source srcset="assets/images/products/hand-towels.webp" type="image/webp">
-                        <img src="assets/images/products/hand-towels.jpg" alt="Printed cotton hand towel set with red florals and a green and red striped border" loading="lazy" width="949" height="1000">
-                    </picture>
-                </div>
-                <div class="product-content">
-                    <h3>Hand Towels</h3>
-                    <p>Soft cotton towels with delicate printed details, bringing a little warmth and understated charm to everyday routines. Practical, comfortable, and lovely to have around.</p>
-                    <div class="product-specs">
-                        <p><strong>Material:</strong> 100% cotton</p>
-                        <p><strong>Size:</strong> 18" × 26" (46 × 66 cm)</p>
-                        <p><strong>Includes:</strong> Set of 2</p>
-                    </div>
-                    <p class="product-quote">“Everyday essentials, with a little extra charm.”</p>
-                    <div class="product-footer">
-                        <div class="price">$25 - $35</div>
-                        <div class="product-cta-group">
-                            <a class="product-cta" href="https://www.etsy.com/ca/shop/ThePinkEditCanada" target="_blank" rel="noopener noreferrer">Shop on Etsy</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Product 8: Kids' Towels -->
-            <div class="product-card">
-                <div class="product-image has-photo">
-                    <picture>
-                        <source srcset="assets/images/products/kids-towels.webp" type="image/webp">
-                        <img src="assets/images/products/kids-towels.jpg" alt="Kids' printed cotton towel with an elephant on a bicycle and floral border" loading="lazy" width="949" height="1000">
-                    </picture>
-                </div>
-                <div class="product-content">
-                    <h3>Kids' Towels</h3>
-                    <p>Soft, lightweight cotton towels with playful prints for little ones. Gentle, comfortable, and easy to wrap up in after a bath, swim, or splash-filled afternoon.</p>
-                    <div class="product-specs">
-                        <p><strong>Material:</strong> 100% cotton</p>
-                        <p><strong>Size:</strong> 30" × 60" (76 × 152 cm)</p>
-                        <p><strong>Includes:</strong> 1 kids' towel</p>
-                    </div>
-                    <p class="product-quote">“For little splashes and warm cuddles.”</p>
-                    <div class="product-footer">
-                        <div class="price">$25 - $35</div>
-                        <div class="product-cta-group">
-                            <a class="product-cta" href="https://www.etsy.com/ca/shop/ThePinkEditCanada" target="_blank" rel="noopener noreferrer">Shop on Etsy</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Product 9: Kids' Bathrobes -->
-            <div class="product-card">
-                <div class="product-image has-photo">
-                    <picture>
-                        <source srcset="assets/images/products/kids-bathrobe.webp" type="image/webp">
-                        <img src="assets/images/products/kids-bathrobe.jpg" alt="Kids' printed waffle cotton bathrobe with green border" loading="lazy" width="1000" height="1053">
-                    </picture>
-                </div>
-                <div class="product-content">
-                    <h3>Kids' Bathrobes</h3>
-                    <p>Soft cotton, playful prints, and a cozy fit for little ones. Perfect for after-bath cuddles, relaxed mornings, and getting ready for bedtime.</p>
-                    <div class="product-specs">
-                        <p><strong>Material:</strong> 100% cotton</p>
-                        <p><strong>Size:</strong> Medium, 28" length (71 cm)</p>
-                        <p><strong>Feel:</strong> Soft and breathable</p>
-                    </div>
-                    <p class="product-quote">“For warm cuddles and little everyday rituals.”</p>
-                    <div class="product-footer">
-                        <div class="price">$40 - $55</div>
-                        <div class="product-cta-group">
-                            <a class="product-cta" href="https://www.etsy.com/ca/shop/ThePinkEditCanada" target="_blank" rel="noopener noreferrer">Shop on Etsy</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Product 10: Placemats & Table Runners -->
-            <div class="product-card">
-                <div class="product-image has-photo">
-                    <picture>
-                        <source srcset="assets/images/products/placemats.webp" type="image/webp">
-                        <img src="assets/images/products/placemats.jpg" alt="Printed cotton table runner and placemats with pink floral borders" loading="lazy" width="949" height="1000">
-                    </picture>
-                </div>
-                <div class="product-content">
-                    <h3>Placemats &amp; Table Runners</h3>
-                    <p>Beautifully printed cotton table linens that bring warmth, colour, and effortless elegance to your dining space.</p>
-                    <p>From everyday breakfasts to leisurely dinners with friends, our coordinated placemats and runners make setting the table feel just a little more special.</p>
-                    <div class="product-specs">
-                        <p><strong>Material:</strong> 100% cotton</p>
-                        <p><strong>Includes:</strong> Set of 6 placemats + 1 coordinating table runner</p>
-                        <p><strong>Design:</strong> Coordinated printed patterns</p>
-                    </div>
-                    <p class="product-quote">“For good food, longer conversations, and moments that linger.”</p>
-                    <div class="product-footer">
-                        <div class="price">$55 - $70</div>
-                        <div class="product-cta-group">
-                            <a class="product-cta" href="https://www.etsy.com/ca/shop/ThePinkEditCanada" target="_blank" rel="noopener noreferrer">Shop on Etsy</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Product 11: Tote Bags -->
-            <div class="product-card">
-                <div class="product-image has-photo">
-                    <picture>
-                        <source srcset="assets/images/products/totebags.webp" type="image/webp">
-                        <img src="assets/images/products/totebags.jpg" alt="Yellow-striped quilted cotton tote bag with red cherry print" loading="lazy" width="1000" height="1053">
-                    </picture>
-                </div>
-                <div class="product-content">
-                    <h3>Tote Bags</h3>
-                    <p>A little colour to carry through your day. Our cotton tote bags combine beautiful prints with everyday practicality, offering an easy companion for market mornings, errands, and everything in between.</p>
-                    <div class="product-specs">
-                        <p><strong>Material:</strong> 100% cotton</p>
-                        <p><strong>Size:</strong> 16" × 16" (41 × 41 cm)</p>
-                        <p><strong>Includes:</strong> 1 tote bag</p>
-                    </div>
-                    <p class="product-quote">“For wherever the day takes you.”</p>
-                    <div class="product-footer">
-                        <div class="price">$40 - $50</div>
-                        <div class="product-cta-group">
-                            <a class="product-cta" href="https://www.etsy.com/ca/shop/ThePinkEditCanada" target="_blank" rel="noopener noreferrer">Shop on Etsy</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Product 12: Pouches -->
-            <div class="product-card">
-                <div class="product-image has-photo">
-                    <picture>
-                        <source srcset="assets/images/products/pouches.webp" type="image/webp">
-                        <img src="assets/images/products/pouches.jpg" alt="Set of three red-striped printed cotton pouches" loading="lazy" width="1000" height="1053">
-                    </picture>
-                </div>
-                <div class="product-content">
-                    <h3>Pouches</h3>
-                    <p>Pretty, practical, and endlessly useful. Our printed cotton pouches keep your little essentials together, whether tucked into a handbag, packed for a weekend away, or arranged on your dressing table.</p>
-                    <div class="product-specs">
-                        <p><strong>Material:</strong> 100% cotton</p>
-                        <p><strong>Sizes:</strong> Assorted sizes, to be confirmed</p>
-                        <p><strong>Includes:</strong> Set of 3 pouches</p>
-                    </div>
-                    <p class="product-quote">“For all the little things.”</p>
-                    <div class="product-footer">
-                        <div class="price">$25 - $35</div>
-                        <div class="product-cta-group">
-                            <a class="product-cta" href="https://www.etsy.com/ca/shop/ThePinkEditCanada" target="_blank" rel="noopener noreferrer">Shop on Etsy</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <div class="divider"></div>
-
-        <!-- Why The Pink Edit -->
-        <section class="story-section">
-            <h2>Why The Pink Edit?</h2>
-            <p class="section-subtitle">A softer approach to everyday luxury.</p>
-            <p>We believe there's a certain beauty in keeping things simple. The softness of good cotton, the balance of a beautiful print, and the little details that make a space feel considered without feeling overly styled.</p>
-            <p>At The Pink Edit, we're particular about what we choose. We look for fabrics that feel lovely against the skin, patterns that bring character without overwhelming a room, and colours that feel fresh yet timeless.</p>
-            <p>Our collections reflect a love for Jaipur's textile heritage, but with an eye for contemporary homes. We bring together traditional printing techniques and thoughtfully curated designs, choosing pieces for their quality, comfort, and quiet elegance.</p>
-            <p>We don't believe beautiful things need to be saved for special occasions. A freshly made bed, a favourite cotton quilt, or a table set for an ordinary weekday dinner can bring just as much pleasure.</p>
-            <p>That's what The Pink Edit is about - <strong>beautiful textiles that feel right at home in everyday life.</strong></p>
-        </section>
-
-        <section class="values">
-            <div class="values-grid values-grid-4">
-                <div class="value-card">
-                    <h4>Softness You Can Feel</h4>
-                    <p>100% cotton textiles, chosen for their comfort, breathability, and lovely textures. From airy mulmul quilts to everyday bath linens, softness is at the heart of our collection.</p>
-                </div>
-                <div class="value-card">
-                    <h4>An Eye for the Details</h4>
-                    <p>Delicate motifs, balanced borders, gentle colours, and thoughtfully paired patterns. We believe it's the smaller details that give a textile its character.</p>
-                </div>
-                <div class="value-card">
-                    <h4>Rooted in Jaipur</h4>
-                    <p>Inspired by a rich tradition of textile printing, our collections celebrate the skills of generations of printers and the enduring beauty of hand block and hand screen printing.</p>
-                </div>
-                <div class="value-card">
-                    <h4>Made for Everyday Living</h4>
-                    <p>Beautiful enough to admire, comfortable enough to use every day. Our textiles are meant to become part of your home, your routines, and the moments you enjoy most.</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- CTA Section -->
-        <section class="hero" style="background: linear-gradient(135deg, var(--dusty-pink) 0%, var(--terracotta) 100%); color: white; margin-top: 40px;">
-            <h2 style="color: white; font-size: 40px; margin-bottom: 20px;">Find Something You Love</h2>
-            <p style="color: white; max-width: 600px; margin-bottom: 10px;">A favourite print, a softer bed, a little colour for your table - sometimes it's the smallest details that make a space feel more like home.</p>
-            <p style="color: white; max-width: 600px; margin-bottom: 30px;">We hope you find something here that feels just right for yours.</p>
-            <p style="margin-bottom: 20px;"><a href="#products" class="text-link text-link-light">Explore The Collection →</a></p>
-            <a class="cta-button" href="https://www.etsy.com/ca/shop/ThePinkEditCanada" target="_blank" rel="noopener noreferrer">Shop on Etsy</a>
-            <button class="cta-button" onclick="alert('https://www.amazon.ca/thepinkedit (Coming Soon)')">Shop on Amazon (Coming Soon)</button>
-            <a class="cta-button" href="mailto:thepinkeditca@gmail.com">Contact Us</a>
-        </section>
-
-        <!-- Footer -->
-        <footer>
-            <div class="footer-content">
-                <div class="footer-tagline">Block-printed. Honestly sourced. Made for real living.</div>
-                <p>© 2026 The Pink Edit | Importing premium textiles from Jaipur, Rajasthan to Canada</p>
-                <div class="social-links">
-                    <a class="social-facebook" href="https://www.facebook.com/profile.php?id=61595724030541" title="Facebook" target="_blank" rel="noopener noreferrer">f</a>
-                    <a href="https://www.instagram.com/thepinkeditca?utm_source=ig_web_button_share_sheet&amp;stkn=ZDNlZDc0MzIxNw==" title="Instagram" target="_blank" rel="noopener"><svg class="social-instagram-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"></circle></svg></a>
-                    <a class="social-email" href="mailto:thepinkeditca@gmail.com" title="Email">✉</a>
-                    <a href="https://www.etsy.com/ca/shop/ThePinkEditCanada" title="Shop The Pink Edit on Etsy" target="_blank" rel="noopener noreferrer" class="social-etsy" aria-label="Etsy shop">E</a>
-                </div>
-                <p style="margin-top: 20px; font-size: 12px;">Follow us on Instagram @thepinkeditca | Email: thepinkeditca@gmail.com</p>
-            </div>
-        </footer>
-    </div>
-
+    <script src="assets/js/shop-config.js"></script>
     <script src="assets/js/main.js"></script>
     <script src="assets/js/hero-carousel.js" defer></script>
-
 </body>
 </html>

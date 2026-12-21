@@ -897,3 +897,98 @@ a.cta-button {
         display: none;
     }
 }
+
+/* Square Online handoff: preserve existing typography, imagery and home layout. */
+:root {
+    --dusty-pink: #B98787;
+    --brand-deep-rose: #805555;
+    --brand-deep-terracotta: #A3452C;
+}
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--cream);
+}
+.site-header nav {
+    position: static;
+    width: 100%;
+}
+.shipping-announcement {
+    background: #F5F0EB;
+    color: #3A3A3A;
+    border: 1px solid #3A3A3A;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    line-height: 1.5;
+    padding: 9px 16px;
+}
+#home.page, .story-page.page {
+    min-height: 0;
+    padding-top: 0;
+    animation: none;
+}
+/* If the original optional SVG isn't present, retain a cream-toned background. */
+#home .hero {
+    background: linear-gradient(135deg, rgba(212,165,165,.1), rgba(245,240,235,.5));
+}
+#home .hero.has-original-background {
+    background: url('../../The_Pink_Edit_Hero_Background.svg') center/cover no-repeat,
+        linear-gradient(135deg, rgba(212,165,165,.1), rgba(245,240,235,.5));
+}
+.shipping-promo {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 13px !important;
+    color: var(--brand-deep-rose);
+    margin-top: 14px;
+    text-align: center !important;
+}
+.site-header nav a.active, .site-header nav a:hover,
+.site-header .logo-text { color: var(--brand-deep-rose); }
+.story-section h2, .value-card h4 { color: var(--brand-deep-rose); }
+.text-link, .section-subtitle, .hero .tagline { color: var(--brand-deep-terracotta); }
+.text-link:hover { color: var(--brand-deep-rose); }
+.cta-button, .social-links a { background-color: var(--brand-deep-rose); }
+.cta-button:hover, .social-links a:hover { background-color: var(--brand-deep-terracotta); }
+.cta-button { text-align: center; max-width: 100%; }
+a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--brand-deep-terracotta);
+    outline-offset: 4px;
+}
+footer a:focus-visible { outline-color: var(--cream); }
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    list-style: none;
+    gap: 8px 23px;
+    margin: 24px 0 10px;
+}
+.footer-links a {
+    display: inline-block;
+    color: var(--cream);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding: 6px 0;
+    font-size: 13px;
+}
+.footer-links a:hover { color: white; }
+.policy-note { font-size: 12px; }
+#craft { scroll-margin-top: 155px; }
+@media (max-width: 768px) {
+    .site-header nav { gap: 12px; padding: 10px 20px; }
+    .site-header nav li a { display: inline-block; padding: 8px 14px; }
+    .shipping-announcement { font-size: 11px; letter-spacing: .035em; }
+    .values { padding-left: 16px; padding-right: 16px; }
+    .values-grid { grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); }
+    footer { padding: 30px 20px; }
+    .footer-links { gap: 4px 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .cta-button, .text-link, .social-links a { transition: none; }
+}

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why The Pink Edit? | The Pink Edit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Cormorant:wght@300;400;600&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/brand/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/images/brand/favicon-192.png">
+    <link rel="apple-touch-icon" href="assets/images/brand/apple-touch-icon.png">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>
+        /* Home logo: 300 × 300 px with transparent background */
+        #home .hero-logo { display: block; width: 300px; max-width: 90vw; height: auto; }
+        #home .hero-logo img { display: block; width: 100%; height: auto; }
+        /* Footer icon refinements */
+        .social-links .social-instagram-icon { width: 18px; height: 18px; }
+        .social-links a.social-facebook, .social-links a.social-email { font-size: 1.2em; }
+        /* Sitewide dusty pink override */
+        :root { --dusty-pink: #B98787; }
+        .social-links .social-instagram-icon { display: inline-block; vertical-align: middle; width: 18px; height: 18px; }
+
+
+        /* Four-image homepage carousel: 2048 × 728 originals */
+        #home .hero-carousel {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 2048 / 728;
+            overflow: hidden;
+            background-color: #B98787;
+        }
+        #home .hero-carousel__slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 450ms ease-in-out;
+        }
+        #home .hero-carousel__slide.is-active { opacity: 1; }
+        @media (prefers-reduced-motion: reduce) {
+            #home .hero-carousel__slide { transition: none; }
+        }
+
+        /* Craft story image: responsive, retaining the full panoramic composition */
+        #home .craft-section__image {
+            display: block;
+            width: 100%;
+            height: auto;
+            margin: 32px auto 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <header class="site-header">
+        <div class="shipping-announcement" aria-label="Shipping offer">FREE SHIPPING ON ORDERS OVER $99</div>
+    <nav aria-label="Main navigation">
+        <div class="logo">
+            <a href="./" class="logo-link" aria-label="The Pink Edit - Home">
+                <img src="assets/images/brand/lotus.png" alt="" class="logo-img" width="40" height="40">
+                <span class="logo-text">The Pink Edit</span>
+            </a>
+        </div>
+        <ul>
+            <li><a href="./" class="nav-link">Home</a></li>
+            <li><a href="shop.html" data-shop-link class="nav-link">Shop</a></li>
+        </ul>
+    </nav>
+    </header>
+
+    <main class="page active story-page" id="story">
+        <h1 class="visually-hidden">Why The Pink Edit?</h1>
+        <!-- Why The Pink Edit -->
+        <section class="story-section">
+            <h2>Why The Pink Edit?</h2>
+            <p class="section-subtitle">A softer approach to everyday luxury.</p>
+            <p>We believe there's a certain beauty in keeping things simple. The softness of good cotton, the balance of a beautiful print, and the little details that make a space feel considered without feeling overly styled.</p>
+            <p>At The Pink Edit, we're particular about what we choose. We look for fabrics that feel lovely against the skin, patterns that bring character without overwhelming a room, and colours that feel fresh yet timeless.</p>
+            <p>Our collections reflect a love for Jaipur's textile heritage, but with an eye for contemporary homes. We bring together traditional printing techniques and thoughtfully curated designs, choosing pieces for their quality, comfort, and quiet elegance.</p>
+            <p>We don't believe beautiful things need to be saved for special occasions. A freshly made bed, a favourite cotton quilt, or a table set for an ordinary weekday dinner can bring just as much pleasure.</p>
+            <p>That's what The Pink Edit is about - <strong>beautiful textiles that feel right at home in everyday life.</strong></p>
+        </section>
+
+        <section class="values">
+            <div class="values-grid values-grid-4">
+                <div class="value-card">
+                    <h4>Softness You Can Feel</h4>
+                    <p>100% cotton textiles, chosen for their comfort, breathability, and lovely textures. From airy mulmul quilts to everyday bath linens, softness is at the heart of our collection.</p>
+                </div>
+                <div class="value-card">
+                    <h4>An Eye for the Details</h4>
+                    <p>Delicate motifs, balanced borders, gentle colours, and thoughtfully paired patterns. We believe it's the smaller details that give a textile its character.</p>
+                </div>
+                <div class="value-card">
+                    <h4>Rooted in Jaipur</h4>
+                    <p>Inspired by a rich tradition of textile printing, our collections celebrate the skills of generations of printers and the enduring beauty of hand block and hand screen printing.</p>
+                </div>
+                <div class="value-card">
+                    <h4>Made for Everyday Living</h4>
+                    <p>Beautiful enough to admire, comfortable enough to use every day. Our textiles are meant to become part of your home, your routines, and the moments you enjoy most.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="story-section centered-section">
+            <h2>Find Something You Love</h2>
+            <p>A favourite print, a softer bed, a little colour for your table - sometimes it's the smallest details that make a space feel more like home.</p>
+            <p>We hope you find something here that feels just right for yours.</p>
+            <p class="text-link-wrap"><a class="cta-button" href="shop.html" data-shop-link>Shop the Collection</a></p>
+            <p class="shipping-promo">Free shipping on orders over $99 CAD</p>
+        </section>
+    </main>
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-tagline">Block-printed. Honestly sourced. Made for real living.</div>
+                <p>© 2026 The Pink Edit | Importing premium textiles from Jaipur to Canada</p>
+                <div class="social-links">
+                    <a class="social-facebook" href="https://www.facebook.com/profile.php?id=61595724030541" title="Facebook" aria-label="Facebook" target="_blank" rel="noopener noreferrer">f</a>
+                    <a href="https://www.instagram.com/thepinkeditca?utm_source=ig_web_button_share_sheet&amp;stkn=ZDNlZDc0MzIxNw==" title="Instagram" aria-label="Instagram" target="_blank" rel="noopener"><svg class="social-instagram-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="2" width="20" height="20" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="18" cy="6" r="1" fill="currentColor" stroke="none"></circle></svg></a>
+                    <a class="social-email" href="mailto:thepinkeditca@gmail.com" title="Email" aria-label="Email">✉</a>
+                </div>
+                <ul class="footer-links">
+                    <li><a href="shop.html" data-shop-link>Shop</a></li>
+                    <li><a href="our-story.html">Why The Pink Edit?</a></li>
+                    <li><a href="mailto:thepinkeditca@gmail.com?subject=Shipping%20Policy">Shipping Policy</a></li>
+                    <li><a href="mailto:thepinkeditca@gmail.com?subject=Return%20Policy">Return Policy</a></li>
+                    <li><a href="mailto:thepinkeditca@gmail.com?subject=Privacy%20Policy">Privacy Policy</a></li>
+                    <li><a href="mailto:thepinkeditca@gmail.com?subject=Terms%20%26%20Conditions">Terms &amp; Conditions</a></li>
+                </ul>
+                <p class="policy-note">For policy details, please contact us by email.</p>
+            </div>
+        </footer>
+    <script src="assets/js/shop-config.js"></script>
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/hero-carousel.js" defer></script>
+</body>
+</html>
